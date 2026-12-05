@@ -109,6 +109,7 @@ body {
   max-width: 220px;
 }
 
+.panel__btn[hidden],
 .panel__field[hidden] {
   display: none;
 }

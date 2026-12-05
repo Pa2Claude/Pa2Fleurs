@@ -358,6 +358,11 @@ function frame() {
     }
   }
 
+  render(dt, t);
+  requestAnimationFrame(frame);
+}
+
+function render(dt, t) {
   state.flower.update(state.bloom, state.animTime);
   controls.update(dt);
 
@@ -372,7 +377,37 @@ function frame() {
     renderer.setRenderTarget(null);
     composer.render(dt);
   }
-  requestAnimationFrame(frame);
+}
+
+// ---------- Application installable ----------
+// Le service worker va chercher la dernière version sur GitHub à chaque
+// ouverture : l'appli installée se met à jour toute seule.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+// Bouton « installer », visible seulement quand le navigateur le permet.
+let installPrompt = null;
+const installBtn = $('install');
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  installBtn.hidden = false;
+});
+installBtn.addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installBtn.hidden = true;
+});
+window.addEventListener('appinstalled', () => {
+  installBtn.hidden = true;
+});
+
+// Accès aux réglages internes pour les outils de dev (captures du README).
+if (import.meta.env.DEV) {
+  window.__fleur = { state, controls, camera, setMode, setAuto, setPaused, loadFlower, FLOWERS, render, canvas };
 }
 
 resize();

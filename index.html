@@ -3,9 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fleur ASCII</title>
-    <meta name="description" content="Une fleur en 3D qui éclot, dessinée en caractères ASCII." />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>" />
+    <title>Pa2Fleurs</title>
+    <meta name="description" content="54 fleurs en 3D qui éclosent, en ASCII coloré ou en 3D." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
   </head>
   <body>
     <canvas id="scene"></canvas>
@@ -42,6 +45,8 @@
       </label>
 
       <button id="pause" class="panel__btn" type="button" aria-pressed="false" title="Mettre en pause la rotation et l'éclosion">❚❚ pause</button>
+
+        <button id="install" class="panel__btn" type="button" title="Installer Pa2Fleurs comme une application" hidden>⤓ installer</button>
       </div>
     </nav>
 
