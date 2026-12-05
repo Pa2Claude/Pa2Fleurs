@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fleur ASCII</title>
+    <meta name="description" content="Une fleur en 3D qui éclot, dessinée en caractères ASCII." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="brand">
+      <span class="brand__name">fleur<span class="brand__dot">.</span>ascii</span>
+      <span class="brand__flower" id="flower-name"></span>
+    </header>
+
+    <p class="hint" id="hint">glisser pour tourner · molette pour zoomer · ← → pour changer de fleur · M pour la 3D</p>
+
+    <nav class="panel" aria-label="Contrôles">
+      <div class="panel__row">
+        <button id="prev" class="panel__btn panel__btn--icon" type="button" title="Fleur précédente (←)" aria-label="Fleur précédente">‹</button>
+        <select id="flower-select" class="panel__select" aria-label="Choisir une fleur"></select>
+        <button id="next" class="panel__btn panel__btn--icon" type="button" title="Fleur suivante (→)" aria-label="Fleur suivante">›</button>
+
+        <button id="keep" class="panel__btn" type="button" aria-pressed="false" title="Garder cette fleur (G) : elle apparaît avec ★ dans le menu">☆ garder</button>
+
+        <button id="mode" class="panel__btn" type="button" aria-pressed="false" title="Passer de l'ASCII à la 3D (M)">◆ 3D</button>
+      </div>
+
+      <div class="panel__row">
+      <button id="auto" class="panel__btn" type="button" aria-pressed="true" title="Éclosion automatique en boucle">↻ auto</button>
+
+      <label class="panel__field">
+        <span>éclosion</span>
+        <input id="bloom" type="range" min="0" max="1" step="0.001" value="0" />
+      </label>
+
+      <label class="panel__field" id="density-field">
+        <span>densité</span>
+        <input id="density" type="range" min="5" max="16" step="1" value="9" />
+      </label>
+
+      <button id="pause" class="panel__btn" type="button" aria-pressed="false" title="Mettre en pause la rotation et l'éclosion">❚❚ pause</button>
+      </div>
+    </nav>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
